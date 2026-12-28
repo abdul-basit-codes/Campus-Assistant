@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Campus Assistant</title>
+<style>
+:root{--ink:#000;--paper:#fff;--sky:#dceeff;--gray:#ccc;--mist:#e9e9e9;--blue:#4da2ff;--mint:#55db9c;--lav:#e9ccff;--ember:#fb4903;--sun:#ffd731;--vio:#5c4ade;
+--ui:"Aeonik Pro",Inter,"Satoshi","Segoe UI",system-ui,sans-serif;--disp:Lateral,Impact,"Arial Black","Haettenschweiler","Franklin Gothic Heavy",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--band,var(--sky));color:var(--ink);font:500 15px/1.39 var(--ui);letter-spacing:-.01em;transition:background .25s}
+body[data-t=und],body[data-t=bst]{--band:#fff}body[data-t=hash],body[data-t=zip]{--band:var(--gray)}
+.marq{background:#000;color:#fff;overflow:hidden;white-space:nowrap;font:700 12px/1 var(--ui);letter-spacing:.032em;text-transform:uppercase;padding:9px 0}
+.marq div{display:inline-block;animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.hero{position:relative;background:var(--sky);padding:36px 5vw 34px;overflow:hidden;min-height:330px}
+.hero h1{position:relative;z-index:2;margin:0;font:800 clamp(64px,13vw,190px)/.8 var(--disp);text-transform:uppercase;letter-spacing:0}
+.hero h1 span{display:block}.hero h1 span+span{margin-left:6vw}
+.ribbon{overflow:visible;position:absolute;left:0;top:18%;width:100%;height:78%;z-index:1}
+.tag{position:relative;z-index:2;margin:20px 0 14px;font:500 24px/1.2 var(--ui);max-width:620px}
+.hb{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap}
+.stk{position:absolute;z-index:3;width:74px;height:74px;border:1px solid #000;border-radius:20px;display:grid;place-items:center;font:800 24px var(--disp)}
+.s1{right:8%;top:26px;background:var(--sun);border-radius:50%;transform:rotate(-12deg)}.s2{right:19%;top:150px;background:var(--vio);color:#fff;transform:rotate(9deg)}
+.s3{right:5%;top:190px;background:var(--mint);transform:rotate(-6deg)}.s4{right:29%;top:34px;background:var(--ember);transform:rotate(14deg)}
+nav{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:6px;padding:12px 5vw;background:var(--band,var(--sky));border-bottom:1px solid #000;transition:background .25s}
+nav button{border:1px solid #000;border-radius:1600px;background:#fff;color:#000;padding:10px 16px;font:700 13px var(--ui);letter-spacing:.032em;cursor:pointer;transition:transform .12s}
+nav button:hover{transform:translateY(-1px)}nav button[aria-selected=true]{background:var(--c,#000)}
+nav [data-t=rec]{--c:var(--mint)}nav [data-t=und]{--c:var(--lav)}nav [data-t=map]{--c:var(--sun)}nav [data-t=hash]{--c:var(--ember)}nav [data-t=bst]{--c:var(--vio)}nav [data-t=zip]{--c:var(--blue)}
+nav [data-t=bst][aria-selected=true]{color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+main{padding:26px 5vw 60px;max-width:1440px;margin:0 auto}
+section{display:none}section.on{display:grid;grid-template-columns:minmax(270px,350px) 1fr;gap:20px;align-items:start}
+.col{display:grid;gap:20px}
+.card{background:#fff;border:1px solid #000;border-radius:20px;padding:24px}
+.card h2{margin:0 0 12px;font:700 24px/1.2 var(--ui)}
+label{display:block;font:700 12px var(--ui);letter-spacing:.032em;text-transform:uppercase;margin:12px 0 4px}
+input,select,textarea{width:100%;border:1px solid #000;border-radius:12px;padding:9px 12px;font:500 15px var(--ui);color:#000;background:#fff}
+textarea{min-height:150px;resize:vertical}
+.btn{margin-top:12px;border:1px solid #000;border-radius:1600px;padding:10px 16px;font:700 13px var(--ui);letter-spacing:.032em;cursor:pointer;background:#000;color:#fff;transition:transform .12s}
+.btn.sky,.btn.peach,.btn.rose,.btn.lav,.btn.butter,.btn.ghost{background:#fff;color:#000}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{background:var(--mist);color:#777;border-color:#999;cursor:default;transform:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{margin-top:10px}.card>.btn+.btn{margin-left:8px}
+.msg{min-height:20px;margin-top:10px;font-weight:700}.ok{color:#000}.bad{color:var(--ember)}.ok::before{content:"\2713  "}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:700 12px var(--ui);letter-spacing:.032em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid #000}
+td{padding:7px 8px;border-bottom:1px solid var(--mist)}
+.scroll{max-height:480px;overflow:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid #000;border-radius:1600px;padding:3px 12px;font-size:13px;font-weight:700;background:var(--mist)}
+.chip.mint{background:var(--mint)}.chip.lav{background:var(--lav)}.chip.sky{background:var(--blue)}.chip.peach{background:var(--sun)}.chip.rose{background:var(--ember)}
+.x{border:1px solid #000;border-radius:1600px;background:#fff;color:#000;cursor:pointer;font:700 12px var(--ui);padding:2px 10px}.x:hover{background:var(--ember)}
+svg{width:100%;height:auto;display:block}
+.node{fill:#fff;stroke:#000;stroke-width:1.5}.node.hi,.node.bh{fill:var(--sun)}
+.edge{stroke:#000;stroke-opacity:.3;stroke-width:1.2}.edge.hi{stroke:var(--ember);stroke-opacity:1;stroke-width:5}.edge.mst{stroke:var(--vio);stroke-opacity:1;stroke-width:5}
+svg text{font-size:11px;fill:#000;text-anchor:middle;font-weight:700}
+code{background:var(--mist);border-radius:6px;padding:1px 6px;font-size:13px}
+.small{font-size:13px;font-weight:500;color:#333}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px;max-height:420px;overflow:auto}
+.slot{font-size:11px;font-weight:700;text-align:center;border:1px solid #bbb;border-radius:8px;padding:3px 0;background:#fff;color:#999}
+.slot.full{background:var(--lav);color:#000;border-color:#000}.slot.dead{background:var(--ember);color:#000;border-color:#000}.slot.last{outline:3px solid #000}
+.h1{font-weight:700;margin-top:8px}.h2{margin-left:14px;font-weight:700;color:var(--vio)}.h3{margin-left:28px}
+@media(max-width:860px){section.on{grid-template-columns:1fr}.stk{display:none}.hero{min-height:0}}
+@media(prefers-reduced-motion:reduce){.marq div,body,nav,.btn,nav button{animation:none;transition:none}}
+#intro{position:fixed;inset:0;z-index:100;background:var(--sky);display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:introOut .7s ease 3.4s forwards}
+#intro h2{position:relative;z-index:2;margin:0;text-align:center;font:800 clamp(56px,15vw,210px)/.8 var(--disp);text-transform:uppercase;letter-spacing:0;animation:zoomOut 2.4s cubic-bezier(.16,.84,.3,1) both}
+#intro h2 span{display:block}
+@keyframes zoomOut{from{transform:scale(6);opacity:0}12%{opacity:1}to{transform:scale(1);opacity:1}}
+#intro .rib{position:absolute;left:0;top:22%;width:100%;height:56%;overflow:visible;z-index:1;animation:ribIn 1.8s cubic-bezier(.2,.8,.2,1) .9s both}
+@keyframes ribIn{from{transform:translateX(-14%);opacity:0}to{transform:none;opacity:1}}
+#intro .stk{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
+#intro .s1{animation-delay:2s}#intro .s2{animation-delay:2.15s}#intro .s3{animation-delay:2.3s}#intro .s4{animation-delay:2.45s}
+@keyframes pop{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+#intro .skip{position:absolute;bottom:22px;font:700 12px var(--ui);letter-spacing:.032em;text-transform:uppercase;animation:pop .4s ease 1.2s both}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+.ribbon{animation:bob 5.5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-20px)}to{transform:translateY(22px)}}
+.flow{animation:flow 8s linear infinite}
+@keyframes flow{to{transform:translateX(-500px)}}
+.hero .stk{animation:sBob var(--d,3.4s) ease-in-out infinite alternate}
+@keyframes sBob{from{translate:0 -14px}to{translate:0 14px}}
+.hero .s1{--d:3.1s;animation-delay:-.6s}.hero .s2{--d:3.7s;animation-delay:-1.9s;top:172px}.hero .s3{--d:4.2s;animation-delay:-.2s}.hero .s4{--d:3.4s;animation-delay:-2.3s}
+@media(prefers-reduced-motion:reduce){.ribbon,.flow,.hero .stk{animation:none}}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hd h2{font:800 clamp(34px,5vw,58px)/.9 var(--disp);text-transform:uppercase;margin:0;letter-spacing:0}.hd p{margin:6px 0 0}
+.hd .btn{margin-top:0}
+.tool{display:grid;grid-template-columns:1fr 160px 140px auto;gap:8px;margin-bottom:10px}section.on>*,.tool>*,.stu>*{min-width:0}.tool input,.tool select{width:100%;box-sizing:border-box}.tool .btn{margin-top:0}
+.stu{display:grid;grid-template-columns:2.2fr 1.3fr 1.2fr auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--mist)}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:42px;height:42px;padding:0;display:grid;place-items:center;font:800 14px var(--ui);flex:none}
+.bar{height:6px;border-radius:9px;background:var(--mist);margin-top:5px;width:110px;overflow:hidden}.bar i{display:block;height:100%;background:var(--vio)}
+.tk{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--mist);align-items:center}
+.ban{border:1px solid #000;border-radius:20px;padding:20px 26px;background:var(--mint)}.ban.busy{background:var(--sun)}
+.ban h2{font:800 clamp(38px,5vw,68px)/.9 var(--disp);text-transform:uppercase;margin:0;letter-spacing:0}.ban p{margin:6px 0 0;font-weight:700}
+.crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:8px}
+.cc{border:1px solid #000;border-radius:16px;padding:14px;background:#fff;display:grid;gap:4px;justify-items:start}.cc.hit{background:var(--sun);outline:3px solid #000}
+.cc b{font:800 26px/1 var(--disp);color:var(--vio);letter-spacing:0}.cc .chip{justify-self:end}
+details.card summary{cursor:pointer;font-size:16px}details.card[open] summary{margin-bottom:10px}
+.mapwrap{position:relative}.zoom{position:absolute;left:12px;top:52%;display:grid;gap:6px}
+.zoom button{width:38px;height:38px;border:1px solid #000;border-radius:50%;background:#fff;font:700 18px var(--ui);cursor:pointer}.zoom button:hover{background:var(--sun)}
+#svg{cursor:grab;touch-action:none;background:#eef2f8;border:1px solid #000;border-radius:14px}
+#svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{border:1px solid #000;border-radius:16px;padding:12px 14px;background:var(--sun)}.tile+.tile{background:var(--lav)}.tile b{display:block;font:800 36px/1 var(--disp);letter-spacing:0}
+.step{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.step i{flex:none;width:26px;height:26px;border:1px solid #000;border-radius:50%;display:grid;place-items:center;font:700 12px var(--ui);background:var(--lav);font-style:normal}
+#und.on{grid-template-columns:1fr minmax(270px,350px)}#map.on{grid-template-columns:1fr minmax(280px,360px)}#bst.on{grid-template-columns:1fr}
+@media(max-width:860px){.tool{grid-template-columns:1fr 1fr}.stu{grid-template-columns:1fr 1fr}#und.on,#map.on{grid-template-columns:1fr}}
+
+#zip.on,#hash.on{grid-template-columns:minmax(0,1fr)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.how>div{border:1px solid #000;border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start}
+.how i{width:28px;height:28px;border:1px solid #000;border-radius:50%;display:grid;place-items:center;font:700 13px var(--ui);font-style:normal;background:#fff}
+.how b{font:800 20px/1 var(--disp);text-transform:uppercase;letter-spacing:0}.how span{font-size:14px;font-weight:500}
+.hb1{background:var(--sky)}.hb2{background:var(--lav)}.hb3{background:#fff4b8}.hb4{background:#c8f5de}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}#zTree{margin:0 auto}
+.eq{margin-top:12px;border:1px solid #000;border-radius:16px;padding:12px 16px;background:var(--sky);font:800 clamp(22px,3.4vw,38px)/1.1 var(--disp);letter-spacing:0;text-transform:uppercase}
+.eq small{display:block;font:500 14px var(--ui);text-transform:none;margin-top:4px}
+.hrows{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px 18px}
+.hr{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:center;border-bottom:1px solid var(--mist);padding:5px 0}
+.hr>b{font:700 12px var(--ui);border:1px solid #000;border-radius:10px;padding:5px 0;text-align:center;background:#fff}
+.hr.cur>b{background:var(--ember)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px}
+.nd{border:1px solid #000;border-radius:10px;padding:3px 9px;font:700 13px var(--ui);background:var(--lav)}
+.nd.seen{background:var(--blue)}.nd.hit{background:var(--sun);outline:3px solid #000}
+.ar{font-weight:700;color:#555;padding:0 1px}.emp{font-size:12px;color:#999;font-weight:500}
+.cbar{height:30px;border:1px solid #000;border-radius:10px;overflow:hidden;background:var(--mist);margin:4px 0 12px}.cbar i{display:flex;align-items:center;height:100%;padding-left:10px;font:700 13px var(--ui);font-style:normal;white-space:nowrap}
+.fb{height:10px;border-radius:9px;background:var(--mist);min-width:60px}.fb i{display:block;height:100%;border-radius:9px;background:var(--vio)}
+.cd{display:inline-block;font:700 13px ui-monospace,Menlo,Consolas,monospace;border:1px solid #000;border-radius:8px;padding:2px 7px;background:#fff}
+.eb{display:inline-grid;justify-items:center;gap:2px;margin:3px}.eb em{font:700 12px var(--ui);font-style:normal;color:#444}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+<svg class="rib" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="rough2" x="-10%" y="-70%" width="120%" height="240%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs><g filter="url(#rough2)" fill="none" stroke-linecap="round"><g class="flow"><path d="M-500 164 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 " stroke="#2F86E8" stroke-width="86"/><path d="M-500 154 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 " stroke="#4da2ff" stroke-width="76"/><path d="M-500 132 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 " stroke="#b9dcff" stroke-width="12"/></g></g></svg>
+<h2><span>Student</span><span>Campus</span></h2>
+<div class="stk s1">4.0</div><div class="stk s2">ID</div><div class="stk s3">&#10003;</div><div class="stk s4">&rarr;</div>
+<div class="skip">Click to skip</div></div>
+<div class="marq" aria-hidden="true"><div>ADD STUDENTS &middot; SORT SEVEN WAYS &middot; UNDO IT &middot; HASH IT &middot; GROW A TREE &middot; FIND THE SHORTEST ROUTE &middot; SHRINK A NOTICE &middot; ADD STUDENTS &middot; SORT SEVEN WAYS &middot; UNDO IT &middot; HASH IT &middot; GROW A TREE &middot; FIND THE SHORTEST ROUTE &middot; SHRINK A NOTICE &middot; ADD STUDENTS &middot; SORT SEVEN WAYS &middot; UNDO IT &middot; HASH IT &middot; GROW A TREE &middot; FIND THE SHORTEST ROUTE &middot; SHRINK A NOTICE &middot; ADD STUDENTS &middot; SORT SEVEN WAYS &middot; UNDO IT &middot; HASH IT &middot; GROW A TREE &middot; FIND THE SHORTEST ROUTE &middot; SHRINK A NOTICE &middot; ADD STUDENTS &middot; SORT SEVEN WAYS &middot; UNDO IT &middot; HASH IT &middot; GROW A TREE &middot; FIND THE SHORTEST ROUTE &middot; SHRINK A NOTICE &middot; ADD STUDENTS &middot; SORT SEVEN WAYS &middot; UNDO IT &middot; HASH IT &middot; GROW A TREE &middot; FIND THE SHORTEST ROUTE &middot; SHRINK A NOTICE &middot; ADD STUDENTS &middot; SORT SEVEN WAYS &middot; UNDO IT &middot; HASH IT &middot; GROW A TREE &middot; FIND THE SHORTEST ROUTE &middot; SHRINK A NOTICE &middot; ADD STUDENTS &middot; SORT SEVEN WAYS &middot; UNDO IT &middot; HASH IT &middot; GROW A TREE &middot; FIND THE SHORTEST ROUTE &middot; SHRINK A NOTICE &middot; </div></div>
+<header class="hero">
+<svg class="ribbon" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="rough" x="-10%" y="-70%" width="120%" height="240%"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs><g filter="url(#rough)" fill="none" stroke-linecap="round"><g class="flow"><path d="M-500 164 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 " stroke="#2F86E8" stroke-width="86"/><path d="M-500 154 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 " stroke="#4da2ff" stroke-width="76"/><path d="M-500 132 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 c125 -130 375 130 500 0 " stroke="#b9dcff" stroke-width="12"/></g></g></svg>
+<h1><span>Student</span><span>Campus</span></h1>
+<p class="tag">Six data structure modules, one friendly page.</p>
+<div class="hb"><button class="btn" onclick="show('rec');document.getElementById('tabs').scrollIntoView({behavior:'smooth'})">Start with the records</button><button class="btn ghost" onclick="show('map');document.getElementById('tabs').scrollIntoView({behavior:'smooth'})">See the campus map</button></div>
+<div class="stk s1" aria-hidden="true">4.0</div><div class="stk s2" aria-hidden="true">ID</div><div class="stk s3" aria-hidden="true">&#10003;</div><div class="stk s4" aria-hidden="true">&rarr;</div>
+</header>
+<nav role="tablist" id="tabs" aria-label="Modules">
+<button role="tab" data-t="rec">Students</button>
+<button role="tab" data-t="und">Support</button>
+<button role="tab" data-t="map">Campus</button>
+<button role="tab" data-t="hash">Fast lookup</button>
+<button role="tab" data-t="bst">Courses</button>
+<button role="tab" data-t="zip">Notice compression</button>
+</nav>
+<main>
+<section id="rec">
+ <div class="col">
+  <div class="card"><h2>Enroll a student</h2>
+   <label for="aId">Student ID</label><input id="aId" type="number" min="1" placeholder="e.g. 4999">
+   <label for="aName">Name</label><input id="aName" maxlength="60" placeholder="e.g. Sara Khan">
+   <label for="aGpa">CGPA (0 to 4)</label><input id="aGpa" type="number" step="0.01" min="0" max="4" placeholder="3.50">
+   <button class="btn" id="addBtn">Enroll student</button><div class="msg" id="addMsg"></div></div>
+  <div class="card"><h2>Find by ID</h2>
+   <input id="fId" type="number" aria-label="ID to find" placeholder="e.g. 6737">
+   <button class="btn" id="findBtn">Find</button><div class="msg" id="findMsg"></div></div>
+ </div>
+ <div>
+  <div class="hd"><div><h2>Student directory</h2><p class="small" id="recSub"></p></div>
+   <div class="row"><button class="btn ghost" id="undoBtn">Undo</button><button class="btn ghost" id="redoBtn">Redo</button><button class="btn ghost" id="resetBtn" title="Back to the 65 sample students">Reset data</button></div></div>
+  <div class="card">
+   <div class="tool"><input id="sq" type="search" placeholder="Search by name or student ID" aria-label="Search students">
+    <select id="sKey" aria-label="Sort by"><option value="name">Sort: Name</option><option value="id">Sort: Enrollment</option><option value="cgpa">Sort: CGPA</option></select>
+    <select id="sDir" aria-label="Order"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+    <button class="btn" id="applyBtn">Apply</button></div>
+   <div class="chips" id="sStats"></div><div class="msg" id="recMsg"></div>
+   <div class="scroll" id="recBody" style="max-height:640px"></div></div>
+ </div>
+</section>
+
+<section id="und">
+ <div>
+  <div class="hd"><div><h2>Support desk</h2><p class="small">Requests are handled in the order they arrive.</p></div></div>
+  <div class="ban" id="qBan"></div>
+  <div class="card" style="margin-top:16px"><h2>Waiting <span class="small" id="qCount"></span></h2><div id="qBody"></div>
+   <button class="btn" id="serveBtn">Serve next ticket</button><div class="msg" id="serveMsg"></div></div>
+  <div class="card" style="margin-top:16px"><h2>Recently resolved</h2><div id="doneBody"></div></div>
+ </div>
+ <div class="card"><h2>New ticket</h2>
+  <label for="dId">Student ID</label><input id="dId" type="number" placeholder="e.g. 6737">
+  <label for="dKind">What do they need?</label><select id="dKind"></select>
+  <label for="dText">Details (optional)</label><input id="dText" maxlength="120" placeholder="Anything the desk should know">
+  <button class="btn" id="dAdd">Create ticket</button><div class="msg" id="dMsg"></div></div>
+</section>
+
+<section id="map">
+ <div class="card"><div class="mapwrap"><svg id="svg" viewBox="0 0 780 560" role="img" aria-label="Campus map"></svg>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zrs" aria-label="Reset view">&#8962;</button></div></div>
+  <div class="chips" id="legend"></div><p class="small">Tip: click any building to walk there from your start. Drag to move the map, scroll or use + and &minus; to zoom.</p></div>
+ <div class="col">
+  <div class="card"><h2>Where to?</h2>
+   <label for="mFrom">From</label><input id="mFrom" list="bl" autocomplete="off" placeholder="Search a building">
+   <label for="mTo">To</label><input id="mTo" list="bl" autocomplete="off" placeholder="Search a building"><datalist id="bl"></datalist>
+   <button class="btn" id="dijBtn">Find the path</button><div class="msg" id="mMsg"></div></div>
+  <div class="card"><h2>Your walk <span class="small" id="walkTitle"></span></h2>
+   <div class="tiles"><div class="tile"><b id="tM">-</b><span class="small">total distance</span></div><div class="tile"><b id="tT">-</b><span class="small">walking time</span></div></div>
+   <div id="steps"></div></div>
+ </div>
+</section>
+
+<section id="zip">
+ <div class="card"><h2>Shrink a notice with Huffman coding</h2>
+  <p class="small">Normal text spends 8 bits on every character. Huffman coding gives common characters short codes and rare ones long codes, so the same text needs fewer bits. Nothing is lost: the text can be rebuilt exactly.</p>
+  <div class="how">
+   <div class="hb1"><i>1</i><b>Count</b><span>How often does each character appear?</span></div>
+   <div class="hb2"><i>2</i><b>Merge</b><span>Join the two rarest into one node. Repeat until one tree is left.</span></div>
+   <div class="hb3"><i>3</i><b>Read codes</b><span>Left branch is 0, right branch is 1. The path to a character is its code.</span></div>
+   <div class="hb4"><i>4</i><b>Replace</b><span>Write every character as its code, then decode it back to check.</span></div>
+  </div>
+ </div>
+ <div class="card"><h2>Your text</h2>
+  <textarea id="zText" maxlength="5000" aria-label="Notice text"></textarea>
+  <div class="row"><button class="btn rose" id="zBtn">Compress</button><button class="btn ghost" id="zShort">Try a short example</button><button class="btn ghost" id="zFull">Use the campus notice</button></div>
+  <div class="small" id="zLen"></div><div class="msg" id="zMsg"></div></div>
+ <div class="card"><h2>Size before and after</h2><div class="chips" id="zStats"></div><div id="zBars"></div></div>
+ <div class="card" id="zTreeCard"><h2>The Huffman tree</h2><div id="zTreeNote" class="small"></div><svg id="zTree" role="img" aria-label="Huffman tree"></svg></div>
+ <div class="two">
+  <div class="card"><h2>Code for each character</h2><p class="small">Most frequent characters first. Notice they get the shortest codes.</p>
+   <div class="scroll" style="max-height:340px"><table><thead><tr><th>Char</th><th>Count</th><th></th><th>Code</th></tr></thead><tbody id="zBody"></tbody></table></div></div>
+  <div class="card"><h2>The start of the compressed text</h2><p class="small">Each character is swapped for its code. Join them and you get the compressed bits.</p>
+   <div class="chain" id="zEnc"></div><div class="small" id="zEncMore"></div></div>
+ </div>
+</section>
+<section id="hash">
+ <div class="card"><h2>A hash table finds a student in one jump</h2>
+  <p class="small">Scanning 65 students one by one is slow. A hash table uses the ID itself to decide where to look.</p>
+  <div class="how">
+   <div class="hb1"><i>1</i><b>Pick the slot</b><span>slot = ID mod table size. The remainder is the slot number, so 6737 mod 23 = 21 (the table below starts with 23 slots).</span></div>
+   <div class="hb2"><i>2</i><b>Collision? Chain it</b><span>Two IDs can land in the same slot. They simply join a short list (a chain) in that slot.</span></div>
+   <div class="hb3"><i>3</i><b>Search</b><span>Go straight to the slot, then walk only that short chain. No other slot is touched.</span></div>
+  </div>
+ </div>
+ <div class="card"><h2>Try it</h2>
+  <label>Table size (a prime number works best)</label>
+  <div class="row" id="hSizes"><button class="btn ghost" data-hm="11">11 slots</button><button class="btn" data-hm="23">23 slots</button><button class="btn ghost" data-hm="101">101 slots (same as the C++ program)</button></div>
+  <label for="hId">Student ID</label>
+  <div class="row" style="align-items:center;margin-top:4px"><input id="hId" type="number" placeholder="e.g. 6737" aria-label="Student ID" style="width:200px">
+   <button class="btn sky" id="hFindBtn">Search</button><button class="btn mint" id="hInsBtn">Insert</button><button class="btn peach" id="hDelBtn">Remove</button></div>
+  <div class="row" style="margin-top:10px"><input id="hName" maxlength="60" placeholder="Name (needed for Insert)" aria-label="Name for Insert" style="width:220px"><input id="hGpa" type="number" step="0.01" min="0" max="4" placeholder="CGPA" aria-label="CGPA for Insert" style="width:120px"></div>
+  <p class="small" style="margin-top:8px">One database: Insert and Remove here also change the Students tab and the support desk, and the other way round.</p>
+  <div class="eq" id="hEq">Type an ID to see which slot it hashes to.</div>
+  <div class="msg" id="hOut"></div></div>
+ <div class="card"><h2>The table <span class="small" id="hInfo"></span></h2><div class="chips" id="hStats"></div>
+  <div class="scroll" style="max-height:520px"><div class="hrows" id="hGrid"></div></div>
+  <p class="small">Each row is one slot. The boxes after it are the IDs stored there (the chain). Yellow is the ID you found, purple are the IDs checked on the way. Hover an ID to see the student.</p></div>
+</section>
+<section id="bst">
+ <div><div class="hd"><div><h2>Course catalogue</h2><p class="small" id="cSub"></p></div><button class="btn" id="cNew">Add course</button></div>
+ <div class="card" id="cForm" hidden style="margin-bottom:16px"><h2>Add a course</h2>
+  <div class="tool" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+   <div><label for="cCode">Course code</label><input id="cCode" maxlength="7" placeholder="CS303"></div><div><label for="cName">Name</label><input id="cName" maxlength="60" placeholder="Compiler Construction"></div>
+   <div><label for="cCr">Credit hours</label><input id="cCr" type="number" min="1" max="6" value="3"></div><div><label for="cDept">Department</label><input id="cDept" maxlength="60" value="Computer Science"></div>
+   <div><label for="cProg">Program</label><input id="cProg" maxlength="60" value="BSCS"></div></div>
+  <button class="btn" id="cAdd">Add course</button><div class="msg" id="cMsg"></div></div>
+ <div class="card" style="margin-bottom:16px"><div class="tool" style="grid-template-columns:1fr auto"><input id="cFind" maxlength="7" placeholder="Find a course by code, e.g. CS201" aria-label="Course code"><button class="btn" id="cSearch">Find</button></div>
+  <div class="msg" id="cOut"></div><div class="row"><button class="btn" id="mDept">By department</button><button class="btn ghost" id="mAz">A to Z list</button></div></div>
+ <div id="cList" class="col"></div>
+ <details class="card" style="margin-top:16px"><summary><b>Binary search tree view</b> <span class="small" id="tInfo"></span></summary>
+  <div class="row"><button class="btn" data-tr="in">Inorder</button><button class="btn ghost" data-tr="pre">Preorder</button><button class="btn ghost" data-tr="post">Postorder</button><button class="btn ghost" data-tr="lvl">Level order</button></div>
+  <div class="msg" id="tOut"></div><svg id="tSvg" viewBox="0 0 640 300" role="img" aria-label="Course tree"></svg></details></div>
+</section>
+</main>
+
+<script>
+const STUDENTS=[[6737, "Taimoor Kakar", 2.25], [3962, "Ramsha Afridi", 3.15], [5416, "Eman Gillani", 2.55], [8700, "Minahil Gillani", 2.5], [9252, "Aleena Kayani", 3.95], [7911, "Moiz Soomro", 3.3], [5813, "Hajra Orakzai", 3.2], [8762, "Tayyab Naqvi", 3.65], [3999, "Ubaid Lashari", 2.3], [6437, "Zohaib Chaudhry", 3.45], [9608, "Shehryar Rana", 3.2], [8997, "Taimoor Lodhi", 2.85], [8384, "Eman Lashari", 3.65], [3067, "Zara Zaidi", 3.55], [9738, "Tayyab Tanoli", 2.55], [9696, "Dua Niazi", 3.35], [5586, "Furqan Warraich", 3.8], [2649, "Sehrish Cheema", 3.0], [4611, "Sehrish Rizvi", 3.4], [4890, "Rimsha Hashmi", 3.1], [1180, "Ramsha Raja", 3.3], [2625, "Rida Hashmi", 2.35], [8540, "Ibrahim Rana", 3.55], [6513, "Moiz Orakzai", 2.25], [7784, "Laraib Lodhi", 3.1], [4089, "Salman Awan", 3.25], [1545, "Hajra Lodhi", 3.1], [6866, "Hamdan Bokhari", 2.55], [3668, "Affan Baloch", 3.15], [6862, "Salman Soomro", 3.5], [4647, "Shayan Memon", 3.2], [2897, "Ubaid Orakzai", 2.25], [5695, "Aleena Gillani", 3.9], [4613, "Ammar Warraich", 3.25], [5928, "Pareesa Durrani", 2.8], [5492, "Anaya Afridi", 3.95], [3272, "Ammar Rizvi", 2.35], [2762, "Hamdan Durrani", 2.55], [5420, "Minahil Naqvi", 2.7], [2679, "Alizeh Zaidi", 2.55], [8244, "Mubashir Mahsud", 2.55], [3906, "Shehryar Soomro", 2.3], [2837, "Anaya Awan", 2.6], [2090, "Fiza Warraich", 3.85], [6936, "Murtaza Chaudhry", 3.3], [4139, "Areeba Awan", 3.15], [2841, "Areeba Zaidi", 2.25], [9400, "Laraib Kakar", 3.55], [6237, "Javeria Cheema", 2.6], [5634, "Zara Rana", 3.3], [2147, "Shayan Kayani", 3.5], [5868, "Hoorain Gondal", 3.4], [6254, "Nawal Baloch", 3.4], [3744, "Danish Chaudhry", 2.95], [5373, "Dua Tanoli", 3.5], [5296, "Mahnoor Cheema", 2.9], [2130, "Alizeh Rizvi", 2.6], [1327, "Danish Afridi", 2.75], [7844, "Hoorain Memon", 3.9], [5311, "Rida Bhatti", 2.25], [7891, "Wahab Lashari", 3.9], [1352, "Furqan Bhatti", 3.95], [2038, "Rayyan Bhatti", 3.45], [2680, "Rayyan Memon", 3.0], [4953, "Wahab Janjua", 2.65]], EDGES=[[8, 9, 60], [5, 11, 65], [10, 11, 70], [8, 14, 75], [18, 19, 80], [14, 15, 85], [0, 1, 90], [13, 14, 95], [2, 3, 100], [3, 4, 105], [15, 16, 110], [12, 13, 115], [21, 22, 120], [22, 23, 125], [19, 20, 130], [1, 7, 135], [20, 21, 140], [6, 12, 145], [7, 8, 150], [10, 16, 155], [13, 19, 160], [16, 17, 165], [2, 8, 170], [3, 9, 175], [15, 21, 180], [4, 5, 185], [0, 6, 190], [9, 10, 195], [9, 15, 200], [11, 17, 205], [16, 22, 210], [7, 13, 215], [6, 7, 220], [12, 18, 225], [14, 20, 230], [1, 2, 235], [10, 17, 240], [17, 23, 245], [9, 14, 250], [4, 10, 255]], NAMES=["CS Department", "EE Department", "ME Department", "Civil Engineering", "Research Lab", "Innovation Hub", "Central Library", "Faculty Block", "Admin Block", "Business School", "Auditorium", "Convocation Hall", "Cafeteria", "Student Center", "Bookshop", "Mosque", "Sports Complex", "Cricket Ground", "Main Gate", "Parking Lot", "Bank", "Medical Center", "Boys Hostel", "Girls Hostel"], NOTICE="NOTICE TO ALL STUDENTS AND FACULTY\nThe Fall 2026 semester examinations will begin on Monday, 14 December 2026, and will continue until Friday, 18 December 2026, in the main examination hall and the computer laboratories. Students must carry their university ID cards and admit slips to every paper; entry will not be allowed after the first fifteen minutes. Mobile phones, smart watches and any written material are strictly prohibited inside the examination halls. The library will remain open until ten at night throughout the examination period, and the cafeteria will serve extended hours. Students with clearance issues or fee dues should contact the Admin Block before 10 December 2026. The date sheet is available on the notice boards of every department. We wish all students the very best of luck.\nController of Examinations";
+const POS=[[67, 51], [180, 67], [339, 80], [457, 66], [577, 58], [723, 87], [58, 201], [214, 192], [346, 222], [447, 211], [597, 223], [703, 193], [95, 330], [219, 345], [335, 333], [445, 362], [566, 355], [706, 344], [88, 487], [200, 482], [328, 492], [460, 510], [586, 505], [713, 507]];
+const $=s=>document.querySelector(s), esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const say=(el,t,ok)=>{el.textContent=t;el.className="msg "+(ok?"ok":"bad")};
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+function show(t){document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.t===t;b.setAttribute("aria-selected",on)});document.body.dataset.t=t;if(t==="hash"&&H){buildHash();showEq()}history.replaceState(null,"","#tab-"+t);
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===t))}
+
+/* ---------- one shared database ----------
+   recs is the master list. Every change (enroll, remove, edit, undo, redo, or Insert and Remove on the
+   hash tab) goes through sync(), which rebuilds the hash table, drops support tickets of students who
+   no longer exist, redraws every list and saves everything in this browser. */
+const DB_KEY="campusDB-v1";let dbOk=false;
+const coursesPre=()=>{const o=[];walk(root,"pre",t=>o.push(t.c));return o};
+function persist(){try{localStorage.setItem(DB_KEY,JSON.stringify({recs,queue,done,reqNo,courses:coursesPre()}));dbOk=true}catch(e){dbOk=false}}
+function sync(){
+ persist();
+ const before=queue.length;queue=queue.filter(q=>recs.some(r=>r.id===q.id));
+ queue.forEach(q=>{const s=recs.find(r=>r.id===q.id);if(s)q.name=s.name});
+ buildHash();drawQ();drawRecs();persist();return before-queue.length}
+const NAME_RE=/^(?=(?:.*\p{L}){2})[\p{L}\p{M} .'-]{2,60}$/u,CODE_RE=/^[A-Z]{2,4}\d{3}$/;
+const toId=v=>{v=String(v).trim();return/^\d{1,9}$/.test(v)?+v:NaN};
+const badName=n=>!n?"Enter the student's name.":NAME_RE.test(n)?"":"Name: 2 to 60 characters, using letters, spaces, . ' - only.";
+function addStudent(id,name,g){
+ if(!(id>0))return"Enter a positive whole-number ID.";
+ if(badName(name))return badName(name);
+ if(!(g>=0&&g<=4))return"CGPA must be between 0 and 4.";
+ if(recs.some(r=>r.id===id))return"ID "+id+" is already used. IDs must be unique.";
+ const r={id,name,cgpa:Math.round(g*100)/100};recs.push(r);undo.push({t:"add",r,i:recs.length-1});redo=[];editing=0;sync();return""}
+function removeStudent(id){
+ const i=recs.findIndex(r=>r.id===id);if(i<0)return null;
+ const r=recs.splice(i,1)[0];undo.push({t:"del",r,i});redo=[];editing=0;return{r,d:sync()}}
+const dropNote=d=>d?` ${d} waiting ticket${d>1?"s":""} of that student ${d>1?"were":"was"} dropped.`:"";
+function loadDB(){try{
+ const d=JSON.parse(localStorage.getItem(DB_KEY)||"null");if(!d||!Array.isArray(d.recs))return;
+ const ok=d.recs.every(r=>r&&r.id>0&&typeof r.name==="string"&&r.name&&r.cgpa>=0&&r.cgpa<=4)&&new Set(d.recs.map(r=>r.id)).size===d.recs.length;if(!ok)return;
+ recs=d.recs;queue=Array.isArray(d.queue)?d.queue:[];done=Array.isArray(d.done)?d.done:[];reqNo=+d.reqNo||0;
+ if(Array.isArray(d.courses)&&d.courses.length&&d.courses.every(c=>Array.isArray(c)&&c.length===5)){root=null;d.courses.forEach(c=>root=bIns(root,c))}
+}catch(e){}}
+
+/* ---------- students ---------- */
+function runSort(src,key,dir){
+ const a=src.slice();let c=0;const d=dir||1;
+ const cmp=(x,y)=>{c++;return d*(key==="name"?x.name.toLowerCase().localeCompare(y.name.toLowerCase()):key==="cgpa"?x.cgpa-y.cgpa:x.id-y.id)};
+ const ms=(l,h)=>{if(h-l<2)return;const mid=(l+h)>>1;ms(l,mid);ms(mid,h);const t=[];let i=l,j=mid;
+  while(i<mid&&j<h)t.push(cmp(a[i],a[j])<=0?a[i++]:a[j++]);while(i<mid)t.push(a[i++]);while(j<h)t.push(a[j++]);t.forEach((v,k)=>a[l+k]=v)};
+ ms(0,a.length);return{a,c};
+}
+let recs=STUDENTS.map(r=>({id:r[0],name:r[1],cgpa:r[2]})),undo=[],redo=[],editing=0,sKey="name",sDir=1;
+const stand=g=>g>=3.5?["Distinction","peach"]:g>=3?["Good standing","mint"]:["Satisfactory","lav"];
+const COL=["mint","lav","peach","rose","sky"],ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+function drawRecs(){
+ const q=$("#sq").value.trim().toLowerCase(),r=runSort(recs.filter(x=>!q||x.name.toLowerCase().includes(q)||String(x.id).includes(q)),sKey,sDir);
+ $("#recSub").textContent=`${recs.length} students enrolled`+(q?`, ${r.a.length} match`:"")+(dbOk?" · saved in this browser":"");
+ $("#sStats").innerHTML=`<span class="chip lav">Sorted by ${{name:"name",id:"enrollment",cgpa:"CGPA"}[sKey]}, ${sDir>0?"ascending":"descending"}</span><span class="chip mint">${r.c} comparisons (merge sort)</span>`;
+ $("#recBody").innerHTML=r.a.map(s=>{const[st,cl]=stand(s.cgpa);
+  if(s.id===editing)return`<div class="stu"><div><input id="eN" value="${esc(s.name)}" aria-label="Name"><div class="small">ID ${s.id}</div></div><div><input id="eG" type="number" step="0.01" min="0" max="4" value="${s.cgpa}" aria-label="CGPA"></div><div></div><div class="row"><button class="x" data-a="save" data-id="${s.id}">Save</button><button class="x" data-a="cancel">Cancel</button></div></div>`;
+  return`<div class="stu"><div class="who"><span class="av chip ${COL[s.id%5]}">${ini(s.name)}</span><span><b>${esc(s.name)}</b><div class="small">ID ${s.id}</div></span></div><div><b>${s.cgpa.toFixed(2)}</b><div class="bar"><i style="width:${s.cgpa*25}%"></i></div></div><div><span class="chip ${cl}">${st}</span></div><div class="row"><button class="x" data-a="edit" data-id="${s.id}">Edit</button><button class="x" data-a="del" data-id="${s.id}">Remove</button></div></div>`}).join("")||`<p class="small">No students match your search.</p>`;
+ $("#undoBtn").disabled=!undo.length;$("#redoBtn").disabled=!redo.length;
+ if(editing){const e=$("#eN");if(e)e.focus()}
+}
+$("#recBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=+b.dataset.id,a=b.dataset.a;
+ if(a==="edit"){editing=id;drawRecs()}
+ else if(a==="cancel"){editing=0;drawRecs()}
+ else if(a==="save"){const t=recs.find(r=>r.id===id),name=$("#eN").value.trim(),g=parseFloat($("#eG").value);
+  if(badName(name))return say($("#recMsg"),badName(name));if(!(g>=0&&g<=4))return say($("#recMsg"),"CGPA must be between 0 and 4.");
+  const b0={...t},a0={id,name,cgpa:Math.round(g*100)/100};Object.assign(t,a0);undo.push({t:"mod",b:b0,a:a0});redo=[];editing=0;sync();say($("#recMsg"),`${name} updated everywhere: CGPA ${a0.cgpa.toFixed(2)}. You can undo this.`,1)}
+ else if(a==="del"){const x=removeStudent(id);if(x)say($("#recMsg"),`${x.r.name} removed from every tab.${dropNote(x.d)} You can undo this.`,1)}};
+function add(){
+ const id=toId($("#aId").value),name=$("#aName").value.trim(),e=addStudent(id,name,parseFloat($("#aGpa").value));
+ if(e)return say($("#addMsg"),e);
+ say($("#addMsg"),name+" enrolled in every tab. You can undo this.",1);["#aId","#aName","#aGpa"].forEach(x=>$(x).value="")}
+function find(){
+ const id=toId($("#fId").value);if(!(id>0))return say($("#findMsg"),"Enter an ID to look for.");
+ let lc=0,at=-1;for(let i=0;i<recs.length;i++){lc++;if(recs[i].id===id){at=i;break}}
+ const s=recs.slice().sort((x,y)=>x.id-y.id);let lo=0,hi=s.length-1,bc=0;
+ while(lo<=hi){const mid=(lo+hi)>>1;bc++;if(s[mid].id===id)break;if(s[mid].id<id)lo=mid+1;else hi=mid-1}
+ say($("#findMsg"),at<0?`No student with ID ${id}. Linear search looked at ${lc}, binary search at ${bc}.`:`${recs[at].name}, CGPA ${recs[at].cgpa.toFixed(2)}. Linear search needed ${lc} comparison${lc===1?"":"s"}, binary search ${bc} (sorted IDs).`,at>=0)}
+let rz=0;$("#resetBtn").onclick=function(){
+ if(!rz){this.textContent="Click again to reset";rz=setTimeout(()=>{rz=0;this.textContent="Reset data"},3500);return}
+ clearTimeout(rz);rz=0;this.textContent="Reset data";
+ recs=STUDENTS.map(r=>({id:r[0],name:r[1],cgpa:r[2]}));undo=[];redo=[];queue=[];done=[];reqNo=0;editing=0;
+ root=null;COURSES.forEach(c=>root=bIns(root,c));hit="";hiPath=[];sync();drawCourses();
+ say($("#recMsg"),"Database reset: the 65 sample students, the 18 courses and an empty support desk.",1)};
+$("#addBtn").onclick=add;$("#findBtn").onclick=find;$("#sq").oninput=drawRecs;
+$("#applyBtn").onclick=()=>{sKey=$("#sKey").value;sDir=$("#sDir").value==="desc"?-1:1;drawRecs()};
+const flip=(a,rev)=>{if(a.t==="mod"){Object.assign(recs.find(r=>r.id===a.b.id),rev?a.b:a.a);return}
+ if((a.t==="add")!==rev)recs.splice(Math.min(a.i,recs.length),0,a.r);else recs.splice(recs.findIndex(r=>r.id===a.r.id),1)};
+const what=a=>a.t==="mod"?"editing "+a.b.name:(a.t==="add"?"enrolling ":"removing ")+a.r.name;
+$("#undoBtn").onclick=()=>{const a=undo.pop();if(!a)return;flip(a,true);redo.push(a);editing=0;const d=sync();say($("#recMsg"),"Undone: "+what(a)+"."+dropNote(d),1)};
+$("#redoBtn").onclick=()=>{const a=redo.pop();if(!a)return;flip(a,false);undo.push(a);editing=0;const d=sync();say($("#recMsg"),"Redone: "+what(a)+"."+dropNote(d),1)};
+
+/* ---------- support desk (a queue: first in, first out) ---------- */
+const KINDS=["Transcript request","Fee voucher","Course registration help","ID card issue","Hostel or transport","Something else"];
+$("#dKind").innerHTML=KINDS.map(k=>`<option>${k}</option>`).join("");
+let queue=[],done=[],reqNo=0;const clock=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+function drawQ(){
+ const n=queue.length,f=queue[0];
+ $("#qBan").className="ban"+(n?" busy":"");
+ $("#qBan").innerHTML=n?`<h2>${n} waiting</h2><p>Next up: #${f.n} ${esc(f.name)}, ${esc(f.k)}</p>`:`<h2>All clear</h2><p>No one is waiting right now.</p>`;
+ $("#qCount").textContent=n+(n===1?" ticket":" tickets");
+ $("#qBody").innerHTML=n?queue.map((q,i)=>`<div class="tk"><span class="chip ${i?"":"peach"}">#${q.n}</span><div><b>${esc(q.name)}</b> <span class="small">ID ${q.id}</span><div class="small">${esc(q.k)}${q.d?": "+esc(q.d):""} &middot; ${q.t}${i?"":" &middot; next in line"}</div></div></div>`).join(""):`<p class="small">The waiting list is empty.</p>`;
+ $("#serveBtn").disabled=!n;
+ $("#doneBody").innerHTML=done.length?done.map(q=>`<div class="tk"><span class="chip mint">#${q.n}</span><div><b>${esc(q.name)}</b><div class="small">${esc(q.k)} &middot; resolved ${q.r}</div></div></div>`).join(""):`<p class="small">Nothing resolved yet.</p>`}
+$("#dAdd").onclick=()=>{const id=toId($("#dId").value),s=recs.find(r=>r.id===id);
+ if(!s)return say($("#dMsg"),"No student has that ID, so no ticket was created.");
+ const k=$("#dKind").value;
+ if(k==="Something else"&&!$("#dText").value.trim())return say($("#dMsg"),"Add a few details so the desk knows what you need.");
+ if(queue.some(q=>q.id===id&&q.k===k))return say($("#dMsg"),"This student already has a waiting ticket of that type.");
+ queue.push({n:++reqNo,id,name:s.name,k:$("#dKind").value,d:$("#dText").value.trim(),t:clock()});
+ say($("#dMsg"),`Ticket #${reqNo} created. It is number ${queue.length} in line.`,1);$("#dText").value="";drawQ();persist()};
+$("#serveBtn").onclick=()=>{const q=queue.shift();if(!q)return;q.r=clock();done.unshift(q);done=done.slice(0,6);say($("#serveMsg"),`Ticket #${q.n} for ${q.name} resolved.`,1);drawQ();persist()};
+
+/* ---------- campus map: pins, roads and zoom like an online map ---------- */
+const adj=NAMES.map(()=>[]);EDGES.forEach(([a,b,w])=>{adj[a].push([b,w]);adj[b].push([a,w])});
+const G={cap:"M2 9l10-5 10 5-10 5z M6 11.5V16c3 2.5 9 2.5 12 0v-4.5",code:"M8 7l-5 5 5 5 M16 7l5 5-5 5",bolt:"M13 2L5 14h6l-1 8 8-12h-6z",gear:"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2",hat:"M4 17h16 M6 17a6 6 0 0 1 12 0 M12 7v4",flask:"M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3",bulb:"M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 21V5 M9 7h6",bld:"M5 21V4h14v17 M9 8h2 M13 8h2 M9 12h2 M13 12h2 M10 21v-5h4v5",bag:"M5 8h14l-1 13H6z M9 8a3 3 0 0 1 6 0",mic:"M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M6 11a6 6 0 0 0 12 0 M12 17v4",cup:"M5 4h11v7a5 5 0 0 1-11 0z M16 6h2a2 2 0 0 1 0 4h-2 M5 21h11",people:"M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20a6 6 0 0 1 12 0 M17 8a2.5 2.5 0 1 1 0 5 M17 20a5 5 0 0 0-3-4.5",dome:"M4 21V12a8 8 0 0 1 16 0v9 M2 21h20 M12 2v3 M9 21v-5a3 3 0 0 1 6 0v5",ball:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 3c3 3 3 15 0 18 M3 12h18",gate:"M4 21V8l8-5 8 5v13 M8 21v-7a4 4 0 0 1 8 0v7",park:"M8 21V4h5a4 4 0 0 1 0 8H8",bank:"M3 9l9-5 9 5 M5 10v8 M9 10v8 M15 10v8 M19 10v8 M3 20h18",cross:"M12 5v14 M5 12h14",bed:"M3 19V7 M3 14h18v5 M21 19v-5a4 4 0 0 0-4-4h-6v4"};
+const KIND={"CS Department":["code","learn"],"EE Department":["bolt","learn"],"ME Department":["gear","learn"],"Civil Engineering":["hat","learn"],"Research Lab":["flask","learn"],"Innovation Hub":["bulb","learn"],"Central Library":["book","learn"],"Faculty Block":["bld","admin"],"Admin Block":["bld","admin"],"Business School":["bag","learn"],"Auditorium":["mic","admin"],"Convocation Hall":["cap","admin"],"Cafeteria":["cup","life"],"Student Center":["people","life"],"Bookshop":["bag","life"],"Mosque":["dome","faith"],"Sports Complex":["ball","sport"],"Cricket Ground":["ball","sport"],"Main Gate":["gate","gate"],"Parking Lot":["park","gate"],"Bank":["bank","admin"],"Medical Center":["cross","health"],"Boys Hostel":["bed","stay"],"Girls Hostel":["bed","stay"]};
+const CAT={learn:["#5c4ade","#fff","Study"],admin:["#2F86E8","#fff","Offices"],life:["#fb4903","#fff","Food and shops"],sport:["#55db9c","#000","Sports"],stay:["#ffd731","#000","Hostels"],faith:["#e9ccff","#000","Worship"],health:["#fff","#fb4903","Health"],gate:["#000","#fff","Access"]};
+$("#svg").innerHTML=`<defs>${Object.keys(G).map(k=>`<symbol id="i-${k}" viewBox="0 0 24 24"><path d="${G[k]}"/></symbol>`).join("")}</defs><g id="lay"></g>`;
+$("#bl").innerHTML=NAMES.map(n=>`<option value="${n}">`).join("");
+$("#legend").innerHTML=Object.values(CAT).map(c=>`<span class="chip" style="background:${c[0]};color:${c[0]==="#fff"?"#000":c[1]}">${c[2]}</span>`).join("");
+const bi=v=>NAMES.findIndex(n=>n.toLowerCase()===v.trim().toLowerCase()),ek=(a,b)=>Math.min(a,b)+"-"+Math.max(a,b);
+let V={x:0,y:0,w:780,h:560},path=[];
+function drawMap(){
+ const sc=Math.max(.35,V.w/780),on=new Set(path.slice(1).map((v,i)=>ek(path[i],v)));
+ let o="";
+ ["Sports Complex","Cricket Ground"].forEach(n=>{const i=NAMES.indexOf(n);o+=`<rect x="${POS[i][0]-52}" y="${POS[i][1]-42}" width="104" height="70" rx="22" fill="#cfeedd" stroke="#8fd1ad"/>`});
+ EDGES.forEach(([a,b])=>o+=`<line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[b][0]}" y2="${POS[b][1]}" stroke="#c4cad6" stroke-width="10" stroke-linecap="round"/>`);
+ EDGES.forEach(([a,b])=>o+=`<line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[b][0]}" y2="${POS[b][1]}" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/>`);
+ path.slice(1).forEach((v,i)=>{const a=path[i];o+=`<line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[v][0]}" y2="${POS[v][1]}" stroke="#000" stroke-width="9" stroke-linecap="round"/><line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[v][0]}" y2="${POS[v][1]}" stroke="#fb4903" stroke-width="6" stroke-linecap="round"/>`});
+ path.slice(1).forEach((v,i)=>{const a=path[i],w=adj[a].find(e=>e[0]===v)[1];o+=`<g transform="translate(${(POS[a][0]+POS[v][0])/2},${(POS[a][1]+POS[v][1])/2}) scale(${sc})"><rect x="-19" y="-9" width="38" height="18" rx="9" fill="#000"/><text y="4" style="stroke:none;fill:#fff;font-size:10px">${w} m</text></g>`});
+ const order=NAMES.map((_,i)=>i).sort((a,b)=>POS[a][1]-POS[b][1]);
+ order.forEach(i=>{const[g,c]=KIND[NAMES[i]],[bg,fg]=CAT[c],x=POS[i][0],y=POS[i][1],st=i===path[0],en=i===path[path.length-1]&&path.length>1;
+  o+=`<g data-b="${i}" transform="translate(${x},${y}) scale(${sc})" style="cursor:pointer"><title>${NAMES[i]}</title>`+
+  (st||en?`<circle cx="0" cy="-26" r="19" fill="none" stroke="${st?"#55db9c":"#fb4903"}" stroke-width="5"/>`:"")+
+  `<path d="M0 0C-5-8-13-14-13-26a13 13 0 0 1 26 0C13-14 5-8 0 0z" fill="${bg}" stroke="#000"/><use href="#i-${g}" x="-8" y="-34" width="16" height="16" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`+
+  `<text y="14" style="font-size:10.5px;font-weight:700">${NAMES[i]}</text></g>`});
+ $("#lay").innerHTML=o;$("#svg").setAttribute("viewBox",`${V.x} ${V.y} ${V.w} ${V.h}`)}
+function route(){
+ const s=bi($("#mFrom").value),t=bi($("#mTo").value);
+ if(s<0||t<0)return say($("#mMsg"),"Choose both buildings from the list.");
+ if(s===t){path=[s];drawMap();return say($("#mMsg"),"You are already there.",1)}
+ const n=NAMES.length,prev=Array(n).fill(-1),dist=Array(n).fill(1e9),seen=Array(n).fill(0);dist[s]=0;
+ for(let k=0;k<n;k++){let u=-1;for(let i=0;i<n;i++)if(!seen[i]&&(u<0||dist[i]<dist[u]))u=i;if(u<0||dist[u]>=1e9)break;seen[u]=1;adj[u].forEach(([v,w])=>{if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}})}
+ path=[];for(let v=t;v>=0;v=prev[v]){path.unshift(v);if(v===s)break}
+ const m=dist[t],mins=Math.max(1,Math.round(m/80));
+ $("#tM").textContent=m+" m";$("#tT").textContent=mins+" min";$("#walkTitle").textContent=NAMES[s]+" \u2192 "+NAMES[t];
+ $("#steps").innerHTML=path.map((v,i)=>`<div class="step"><i>${i+1}</i><div>${i?`Continue to <b>${NAMES[v]}</b><div class="small">${adj[path[i-1]].find(e=>e[0]===v)[1]} m</div>`:`Start at <b>${NAMES[v]}</b>`}</div></div>`).join("");
+ say($("#mMsg"),`Shortest path: ${path.length-1} walkways, ${m} m.`,1);drawMap()}
+function clampV(){V.x=Math.min(780-V.w,Math.max(0,V.x));V.y=Math.min(560-V.h,Math.max(0,V.y))}
+function zoom(f,e){const r=$("#svg").getBoundingClientRect(),px=e?(e.clientX-r.left)/r.width:.5,py=e?(e.clientY-r.top)/r.height:.5,w=Math.min(780,Math.max(240,V.w*f)),h=w*560/780;V.x+=(V.w-w)*px;V.y+=(V.h-h)*py;V.w=w;V.h=h;clampV();drawMap()}
+$("#svg").addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?.85:1.18,e)},{passive:false});
+$("#zin").onclick=()=>zoom(.8);$("#zout").onclick=()=>zoom(1.25);$("#zrs").onclick=()=>{V={x:0,y:0,w:780,h:560};drawMap()};
+let drag=null;const sv=$("#svg");
+sv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,vx:V.x,vy:V.y,moved:0};sv.setPointerCapture(e.pointerId)};
+sv.onpointermove=e=>{if(!drag)return;const r=sv.getBoundingClientRect();if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)drag.moved=1;if(!drag.moved)return;V.x=drag.vx-(e.clientX-drag.x)*V.w/r.width;V.y=drag.vy-(e.clientY-drag.y)*V.h/r.height;clampV();drawMap()};
+sv.onpointerup=e=>{const d=drag;drag=null;if(d&&!d.moved){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest("[data-b]");if(g){$("#mTo").value=NAMES[+g.dataset.b];route()}}};
+$("#dijBtn").onclick=route;
+$("#mFrom").value="Central Library";$("#mTo").value="Girls Hostel";
+
+/* ---------- Huffman compression ---------- */
+const nice=ch=>ch===" "?"space":ch==="\n"?"enter":ch;
+const bitsOf=c=>c.split("").map(b=>`<span style="color:${b==="0"?"#2F86E8":"#fb4903"}">${b}</span>`).join("");
+// Step 1+2: count characters, then keep merging the two lightest nodes (a min-heap does this in the C++ code)
+function huffman(t){
+ const f={};for(const ch of t)f[ch]=(f[ch]||0)+1;
+ let nodes=Object.keys(f).map(c=>({c,w:f[c]}));
+ const single=nodes.length===1;
+ while(nodes.length>1){nodes.sort((a,b)=>a.w-b.w);const l=nodes.shift(),r=nodes.shift();nodes.push({w:l.w+r.w,l,r})}
+ // Step 3: the path to each leaf is its code (left = 0, right = 1)
+ const code={};(function walk(n,p){if(n.c!==undefined){code[n.c]=p||"0";return}walk(n.l,p+"0");walk(n.r,p+"1")})(nodes[0],"");
+ return{f,code,root:nodes[0],single}}
+function decode(bits,root,single){let n=root,out="";
+ for(const b of bits){if(!single)n=b==="0"?n.l:n.r;if(n.c!==undefined){out+=n.c;n=root}}return out}
+// Draw the tree: leaves are spaced evenly left to right, each parent sits above its children
+function drawZTree(root,leafCount){
+ let x=0,maxD=0;const pos=new Map(),W=Math.max(46,Math.min(70,880/leafCount));
+ (function place(n,d){maxD=Math.max(maxD,d);if(n.c!==undefined){pos.set(n,[30+x++*W,34+d*70]);return}
+  place(n.l,d+1);place(n.r,d+1);pos.set(n,[(pos.get(n.l)[0]+pos.get(n.r)[0])/2,34+d*70])})(root,0);
+ let e="",v="";
+ (function draw(n){if(n.c!==undefined)return;[["0",n.l],["1",n.r]].forEach(([bit,ch])=>{const[a,b]=pos.get(n),[c,d]=pos.get(ch);
+  e+=`<line class="edge" style="stroke-opacity:.6;stroke-width:2" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/><text x="${(a+c)/2+(bit==="0"?-9:9)}" y="${(b+d)/2}" style="fill:${bit==="0"?"#2F86E8":"#fb4903"};font-size:14px">${bit}</text>`;draw(ch)})})(root);
+ pos.forEach(([px,py],n)=>{const leaf=n.c!==undefined;
+  v+=`<circle class="node" style="fill:${leaf?"#ffd731":"#e9ccff"}" cx="${px}" cy="${py}" r="${leaf?19:16}"/><text x="${px}" y="${py+4}" style="font-size:${leaf?13:11}px">${leaf?(n.c===" "?"␣":n.c==="\n"?"↵":esc(n.c)):n.w}</text>`+(leaf?`<text x="${px}" y="${py+34}" style="font-size:11px;fill:#555">${n.w}×</text>`:"")});
+ const vw=60+(leafCount-1)*W;$("#zTree").setAttribute("viewBox",`0 0 ${vw} ${80+maxD*70}`);$("#zTree").style.maxWidth=Math.round(vw*1.15)+"px";$("#zTree").innerHTML=e+v}
+function compress(){
+ const t=$("#zText").value;if(!t.trim()){$("#zMsg").textContent="";return say($("#zMsg"),"Type or paste some text first.")}
+ const{f,code,root,single}=huffman(t),letters=Object.keys(f),n=letters.length;
+ const bits=[...t].map(ch=>code[ch]).join(""),o=t.length*8,c=bits.length,ok=decode(bits,root,single)===t;
+ $("#zStats").innerHTML=`<span class="chip rose">${t.length} characters</span><span class="chip lav">${n} different</span><span class="chip mint">${(100-100*c/o).toFixed(1)}% smaller</span><span class="chip peach">${(c/(t.length)).toFixed(2)} bits per character (normal text uses 8)</span>`;
+ $("#zBars").innerHTML=`<label>Normal text: 8 bits for every character</label><div class="cbar"><i style="width:100%;background:var(--blue)">${o} bits</i></div>
+  <label>Huffman coded</label><div class="cbar"><i style="width:${Math.max(14,100*c/o)}%;background:var(--mint)">${c} bits</i></div>`;
+ const order=letters.sort((a,b)=>f[b]-f[a]||(a<b?-1:1)),top=f[order[0]];
+ $("#zBody").innerHTML=order.map(ch=>`<tr><td><code>${esc(nice(ch))}</code></td><td>${f[ch]}</td><td><div class="fb"><i style="width:${100*f[ch]/top}%"></i></div></td><td><span class="cd">${bitsOf(code[ch])}</span></td></tr>`).join("");
+ const first=[...t].slice(0,14);
+ $("#zEnc").innerHTML=first.map(ch=>`<span class="eb"><span class="cd">${bitsOf(code[ch])}</span><em>${esc(nice(ch))}</em></span>`).join("");
+ $("#zEncMore").textContent=t.length>14?`... and ${t.length-14} more characters, ${c} bits in total.`:`${c} bits in total.`;
+ if(single||n>18){$("#zTree").innerHTML="";$("#zTree").removeAttribute("viewBox");$("#zTree").style.display="none";
+  $("#zTreeNote").textContent=single?"Only one different character, so there is nothing to merge. Its code is 0.":`This text has ${n} different characters, so the tree is too wide to draw here. Press "Try a short example" to see a tree.`}
+ else{$("#zTree").style.display="block";$("#zTreeNote").textContent="Yellow circles are characters (with how many times they appear). Purple circles are merged nodes holding the sum. Follow the 0s and 1s from the top to read a code.";drawZTree(root,n)}
+ $("#zMsg").className="msg "+(ok?"ok":"bad");$("#zMsg").textContent=ok?"Decoded again from the bits: it matches the original text exactly (lossless).":"Decoded text does not match the original."}
+$("#zText").value=NOTICE;
+const lenNote=()=>{const n=$("#zText").value.length;$("#zLen").textContent=n+" characters"};$("#zText").oninput=lenNote;lenNote();
+$("#zBtn").onclick=compress;
+$("#zShort").onclick=()=>{$("#zText").value="ABRACADABRA";lenNote();compress()};
+$("#zFull").onclick=()=>{$("#zText").value=NOTICE;lenNote();compress()};
+compress();
+
+/* ---------- hash table: separate chaining ---------- */
+// Every slot holds a list (chain) of IDs. slot = ID mod table size, exactly like the C++ code.
+let H=null,hm=23;
+const slotOf=k=>k%H.m;
+function hFind(k){const chain=H.slots[slotOf(k)],i=chain.indexOf(k);
+ return{slot:slotOf(k),found:i>=0,seen:i>=0?chain.slice(0,i):chain.slice(),looks:i>=0?i+1:Math.max(1,chain.length)}}
+function hIns(k){if(hFind(k).found)return false;const c=H.slots[slotOf(k)];c.push(k);H.n++;return true}
+function buildHash(){H={m:hm,slots:Array.from({length:hm},()=>[]),n:0,cur:-1,seen:[],hit:0};recs.forEach(r=>hIns(r.id));drawHash()}
+function drawHash(){
+ const len=H.slots.map(c=>c.length),longest=Math.max(...len),coll=H.n-len.filter(x=>x>0).length;
+ let looks=0;H.slots.forEach(c=>{looks+=c.length*(c.length+1)/2});
+ $("#hInfo").textContent=`(${H.m} slots)`;
+ $("#hStats").innerHTML=`<span class="chip lav">${H.n} IDs stored</span><span class="chip mint">load ${(H.n/H.m).toFixed(2)} (IDs per slot)</span><span class="chip peach">${coll} collisions</span><span class="chip sky">longest chain ${longest}</span><span class="chip">${H.n?(looks/H.n).toFixed(2):"0"} looks per search on average</span>`;
+ const name=id=>{const r=recs.find(x=>x.id===id);return r?r.name:"added here, not in the records"};
+ $("#hGrid").innerHTML=H.slots.map((c,i)=>`<div class="hr ${i===H.cur?"cur":""}" id="hs${i}"><b>${i}</b><div class="chain">${c.length?c.map((id,j)=>`${j?'<span class="ar">&rarr;</span>':""}<span class="nd ${id===H.hit?"hit":H.seen.includes(id)&&i===H.cur?"seen":""}" title="${esc(name(id))}">${id}</span>`).join(""):'<span class="emp">empty</span>'}</div></div>`).join("")}
+function showEq(){const k=toId($("#hId").value);
+ $("#hEq").innerHTML=k>0?`${k} mod ${H.m} = ${slotOf(k)}<small>So ID ${k} belongs in slot ${slotOf(k)}.</small>`:"Type an ID to see which slot it hashes to."}
+function readId(){const k=toId($("#hId").value);if(!(k>0)){say($("#hOut"),"Enter a student ID first.");return 0}return k}
+$("#hId").oninput=showEq;
+$("#hId").onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();$("#hFindBtn").click()}};
+document.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{hm=+b.dataset.hm;document.querySelectorAll("[data-hm]").forEach(x=>x.className="btn"+(x===b?"":" ghost"));buildHash();showEq();say($("#hOut"),`Rebuilt with ${hm} slots. ${H.n} IDs stored.`,1)});
+$("#hFindBtn").onclick=()=>{const k=readId();if(!k)return;const r=hFind(k);
+ H.cur=r.slot;H.seen=r.seen;H.hit=r.found?k:0;drawHash();showEq();
+ const trail=r.seen.length?`checked ${r.seen.join(", ")}${r.found?", then":""} `:"";
+ const who=r.found?recs.find(x=>x.id===k):0;
+ say($("#hOut"),r.found?`Jumped to slot ${r.slot}, ${trail}found ${k}${who?" ("+who.name+")":""} after ${r.looks} look${r.looks===1?"":"s"}.`
+  :H.slots[r.slot].length?`Jumped to slot ${r.slot} and checked all ${r.seen.length} IDs in its chain. ${k} is not here, so it is not in the table.`
+  :`Jumped to slot ${r.slot}. It is empty, so ${k} is not in the table (1 look).`,r.found);
+ document.getElementById("hs"+r.slot).scrollIntoView({block:"nearest"})};
+$("#hInsBtn").onclick=()=>{const k=readId();if(!k)return;
+ const e=addStudent(k,$("#hName").value.trim(),parseFloat($("#hGpa").value));
+ if(e)return say($("#hOut"),e==="Enter the student's name."?"To insert a student, type a name and a CGPA too. The student is added to the whole project, not only to this table.":e);
+ H.cur=slotOf(k);H.seen=[];H.hit=k;drawHash();showEq();$("#hName").value=$("#hGpa").value="";
+ say($("#hOut"),`Inserted ${k} at the end of the chain in slot ${slotOf(k)}. The student was also added to the Students tab.`,1);
+ document.getElementById("hs"+slotOf(k)).scrollIntoView({block:"nearest"})};
+$("#hDelBtn").onclick=()=>{const k=readId();if(!k)return;const r=hFind(k);
+ if(!r.found)return say($("#hOut"),`${k} is not in the table, so nothing was removed.`);
+ const x=removeStudent(k);H.cur=r.slot;H.seen=[];H.hit=0;drawHash();showEq();
+ say($("#hOut"),`Removed ${k} (${x.r.name}) from slot ${r.slot}. The student is gone from every tab.${dropNote(x.d)}`,1)};
+["#hName","#hGpa"].forEach(id=>$(id).onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();$("#hInsBtn").click()}});
+buildHash();
+
+const COURSES=[["CS201", "Data Structures", 3, "Computer Science", "BSCS"], ["EE201", "Digital Logic Design", 3, "Electrical Engineering", "BEE"], ["CS102", "Object Oriented Programming", 3, "Computer Science", "BSCS"], ["MT101", "Calculus I", 3, "Mathematics", "BS Mathematics"], ["CS301", "Operating Systems", 3, "Computer Science", "BSCS"], ["EE101", "Circuit Analysis", 4, "Electrical Engineering", "BEE"], ["CS101", "Programming Fundamentals", 3, "Computer Science", "BSCS"], ["CS202", "Database Systems", 3, "Computer Science", "BSCS"], ["MG201", "Principles of Marketing", 3, "Management Sciences", "BBA"], ["SE201", "Software Requirements Engineering", 3, "Computer Science", "BSSE"], ["EE301", "Signals and Systems", 3, "Electrical Engineering", "BEE"], ["CS401", "Artificial Intelligence", 3, "Computer Science", "BSCS"], ["MT201", "Probability and Statistics", 3, "Mathematics", "BS Mathematics"], ["CS302", "Computer Networks", 3, "Computer Science", "BSCS"], ["SE301", "Software Design and Architecture", 3, "Computer Science", "BSSE"], ["MG101", "Introduction to Business", 3, "Management Sciences", "BBA"], ["EE202", "Electronics", 4, "Electrical Engineering", "BEE"], ["MT102", "Linear Algebra", 3, "Mathematics", "BS Mathematics"]];
+/* ---------- course catalogue (a binary search tree underneath) ---------- */
+let root=null,mode="dept",hit="",hiPath=[];
+const bIns=(n,c)=>{if(!n)return{c,l:null,r:null};if(c[0]<n.c[0])n.l=bIns(n.l,c);else n.r=bIns(n.r,c);return n};
+const bDel=(n,k)=>{if(!n)return null;if(k<n.c[0])n.l=bDel(n.l,k);else if(k>n.c[0])n.r=bDel(n.r,k);else{if(!n.l)return n.r;if(!n.r)return n.l;let m=n.r;while(m.l)m=m.l;n.c=m.c;n.r=bDel(n.r,m.c[0])}return n};
+const walk=(n,o,f)=>{if(!n)return;if(o==="pre")f(n);walk(n.l,o,f);if(o==="in")f(n);walk(n.r,o,f);if(o==="post")f(n)};
+const hgt=n=>n?1+Math.max(hgt(n.l),hgt(n.r)):0,cnt=n=>n?1+cnt(n.l)+cnt(n.r):0;
+const bFind=k=>{let n=root,c=0,path=[];while(n){c++;path.push(n.c[0]);if(k===n.c[0])return{n,c,path};n=k<n.c[0]?n.l:n.r}return{n:null,c,path}};
+COURSES.forEach(c=>root=bIns(root,c));
+const card=c=>`<div class="cc ${c[0]===hit?"hit":""}" id="c-${c[0]}"><span class="chip">${c[2]} cr</span><b>${c[0]}</b><div>${esc(c[1])}</div><button class="x" data-rm="${c[0]}">Remove</button></div>`;
+function drawCourses(){
+ const a=[];walk(root,"in",n=>a.push(n.c));const d={};a.forEach(c=>((d[c[3]]=d[c[3]]||{})[c[4]]=d[c[3]][c[4]]||[]).push(c));
+ const nd=Object.keys(d).length;$("#cSub").textContent=`${a.length} course${a.length===1?"":"s"} across ${nd} department${nd===1?"":"s"}`;
+ $("#mDept").className="btn"+(mode==="dept"?"":" ghost");$("#mAz").className="btn"+(mode==="az"?"":" ghost");
+ $("#cList").innerHTML=mode==="az"?`<div class="card"><h2>All courses, A to Z</h2><div class="crs">${a.map(card).join("")}</div></div>`:
+  Object.keys(d).sort().map(dep=>`<div class="card"><h2>${esc(dep)} <span class="small">${Object.values(d[dep]).reduce((s,x)=>s+x.length,0)} courses</span></h2>`+Object.keys(d[dep]).sort().map(p=>`<label>${esc(p)}</label><div class="crs">${d[dep][p].map(card).join("")}</div>`).join("")+`</div>`).join("");
+ drawTree()}
+function drawTree(){
+ const n=cnt(root),pos={};let i=0;const W=n>1?600/(n-1):0;
+ const place=(t,d)=>{if(!t)return;place(t.l,d+1);pos[t.c[0]]=[20+i++*W,26+d*46];place(t.r,d+1)};place(root,0);
+ let e="",v="";(function g(t){if(!t)return;[t.l,t.r].forEach(ch=>{if(ch){e+=`<line class="edge" x1="${pos[t.c[0]][0]}" y1="${pos[t.c[0]][1]}" x2="${pos[ch.c[0]][0]}" y2="${pos[ch.c[0]][1]}"/>`;g(ch)}})})(root);
+ Object.keys(pos).forEach(k=>v+=`<circle class="node ${hiPath.includes(k)?"bh":""}" cx="${pos[k][0]}" cy="${pos[k][1]}" r="15"><title>${k}</title></circle><text style="font-size:8.5px;stroke:none" x="${pos[k][0]}" y="${pos[k][1]+3}">${k}</text>`);
+ $("#tSvg").setAttribute("viewBox",`0 0 640 ${40+hgt(root)*46}`);$("#tSvg").innerHTML=e+v;$("#tInfo").textContent=`(${n} courses, height ${hgt(root)})`}
+$("#cNew").onclick=()=>{const f=$("#cForm");f.hidden=!f.hidden};
+$("#mDept").onclick=()=>{mode="dept";drawCourses()};$("#mAz").onclick=()=>{mode="az";drawCourses()};
+$("#cAdd").onclick=()=>{const c=[$("#cCode").value.trim().toUpperCase(),$("#cName").value.trim(),($("#cCr").value.trim()===""?NaN:Number($("#cCr").value)),$("#cDept").value.trim(),$("#cProg").value.trim()];
+ if(!c[0]||!c[1]||!c[3]||!c[4]||!(c[2]>=1&&c[2]<=6))return say($("#cMsg"),"Fill in every field (credit hours 1 to 6).");
+ if(!CODE_RE.test(c[0]))return say($("#cMsg"),"Course code must look like CS201.");
+ if(!Number.isInteger(c[2]))return say($("#cMsg"),"Credit hours must be a whole number.");
+ if([c[1],c[3],c[4]].some(v=>v.length>60||!/\p{L}/u.test(v)))return say($("#cMsg"),"Name, department and program need letters (at most 60 characters).");
+ if(bFind(c[0]).n)return say($("#cMsg"),"That course code already exists.");
+ root=bIns(root,c);hit=c[0];hiPath=[];say($("#cMsg"),c[0]+" added.",1);drawCourses();persist()};
+$("#cSearch").onclick=()=>{const k=$("#cFind").value.trim().toUpperCase();if(!CODE_RE.test(k))return say($("#cOut"),"Enter a course code such as CS201.");const r=bFind(k);hit=r.n?k:"";hiPath=r.path;drawCourses();
+ say($("#cOut"),r.n?`${k}: ${r.n.c[1]}, ${r.n.c[2]} credits. Found after ${r.c} comparison${r.c===1?"":"s"} in the tree.`:`${k||"That code"} was not found (${r.c} comparison${r.c===1?"":"s"}).`,!!r.n);
+ const el=r.n&&document.getElementById("c-"+k);if(el)el.scrollIntoView({block:"center",behavior:"smooth"})};
+$("#cList").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;root=bDel(root,b.dataset.rm);hit="";hiPath=[];say($("#cOut"),b.dataset.rm+" removed.",1);drawCourses();persist()};
+document.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{const o=[];
+ if(b.dataset.tr==="lvl"){const q=root?[root]:[];while(q.length){const t=q.shift();o.push(t.c[0]);if(t.l)q.push(t.l);if(t.r)q.push(t.r)}}else walk(root,b.dataset.tr,t=>o.push(t.c[0]));
+ $("#tOut").textContent=o.join(", ")});
+loadDB();sync();drawCourses();route();const t0=location.hash.replace("#tab-",""),e0=document.getElementById(t0);show(e0&&e0.tagName==="SECTION"?t0:"rec");
+const intro=$("#intro");if(location.search.includes("nointro"))intro.remove();else{const done=()=>intro.remove();intro.addEventListener("click",done);addEventListener("keydown",done,{once:true});intro.addEventListener("animationend",e=>{if(e.animationName==="introOut")done()})}
+addEventListener("hashchange",()=>{const t=location.hash.replace("#tab-","");if(document.querySelector(`#tabs [data-t="${t}"]`))show(t)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input")){const b=e.target.closest(".card").querySelector(".btn");if(b)b.click()}});
+</script>
+</body>
+</html>

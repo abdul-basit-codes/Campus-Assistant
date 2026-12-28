@@ -1,0 +1,264 @@
+Smart Campus Assistant: experiment results (menu option 7, fixed random seeds, same numbers on every run)
+==============================================================================================
+
+SORTING BENCHMARK (comparisons / swaps / moves)
+
+Random order, n = 50 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble                1225           673             0       yes
+Insertion              715           673             0       yes
+Selection             1225            47             0       yes
+Shell                  378           207             0       yes
+Merge                  223             0           286       yes
+Quick                  289           127             0       yes
+Heap                   422           243             0       yes
+
+Random order, n = 500 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble              124540         64474             0       yes
+Insertion            64968         64474             0       yes
+Selection           124750           492             0       yes
+Shell                 6681          3440             0       yes
+Merge                 3859             0          4488       yes
+Quick                 4925          2018             0       yes
+Heap                  7424          4044             0       yes
+
+Random order, n = 5000 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble            12496225       6160553             0       yes
+Insertion          6165545       6160553             0       yes
+Selection         12497500          4991             0       yes
+Shell               117433         64959             0       yes
+Merge                55166             0         61808       yes
+Quick                73993         32605             0       yes
+Heap                107713         57205             0       yes
+
+Already sorted, n = 50 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble                  49             0             0       yes
+Insertion               49             0             0       yes
+Selection             1225             0             0       yes
+Shell                  203             0             0       yes
+Merge                  133             0           286       yes
+Quick                 1225             0             0       yes
+Heap                   434           270             0       yes
+
+Already sorted, n = 500 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble                 499             0             0       yes
+Insertion              499             0             0       yes
+Selection           124750             0             0       yes
+Shell                 3506             0             0       yes
+Merge                 2216             0          4488       yes
+Quick               124750             0             0       yes
+Heap                  7756          4354             0       yes
+
+Already sorted, n = 5000 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble                4999             0             0       yes
+Insertion             4999             0             0       yes
+Selection         12497500             0             0       yes
+Shell                55005             0             0       yes
+Merge                29804             0         61808       yes
+Quick             12497500             0             0       yes
+Heap                112126         60932             0       yes
+
+Reverse sorted, n = 50 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble                1225          1225             0       yes
+Insertion             1225          1225             0       yes
+Selection             1225            25             0       yes
+Shell                  263           105             0       yes
+Merge                  153             0           286       yes
+Quick                 1225            25             0       yes
+Heap                   379           207             0       yes
+
+Reverse sorted, n = 500 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble              124750        124750             0       yes
+Insertion           124750        124750             0       yes
+Selection           124750           250             0       yes
+Shell                 5116          2100             0       yes
+Merge                 2272             0          4488       yes
+Quick               124750           250             0       yes
+Heap                  7010          3676             0       yes
+
+Reverse sorted, n = 5000 (sorted by ID)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble            12497500      12497500             0       yes
+Insertion         12497500      12497500             0       yes
+Selection         12497500          2500             0       yes
+Shell                78798         28780             0       yes
+Merge                32004             0         61808       yes
+Quick             12497500          2500             0       yes
+Heap                103227         53436             0       yes
+
+Many duplicates, n = 50 (sorted by CGPA)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble                1170           580             0       yes
+Insertion              628           580             0       yes
+Selection             1225            37             0       yes
+Shell                  253            75             0       yes
+Merge                  213             0           286       yes
+Quick                  367            61             0       yes
+Heap                   368           191             0       yes
+
+Many duplicates, n = 500 (sorted by CGPA)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble              120190         48057             0       yes
+Insertion            48555         48057             0       yes
+Selection           124750           395             0       yes
+Shell                 4124           795             0       yes
+Merge                 3608             0          4488       yes
+Quick                26131           687             0       yes
+Heap                  6430          3316             0       yes
+
+Many duplicates, n = 5000 (sorted by CGPA)
+Algorithm      Comparisons         Swaps         Moves   Sorted?
+Bubble            11990979       4973227             0       yes
+Insertion          4978226       4973227             0       yes
+Selection         12497500          4048             0       yes
+Shell                64512         11198             0       yes
+Merge                51380             0         61808       yes
+Quick              2510936          7122             0       yes
+Heap                 90286         46001             0       yes
+
+Swaps = exchanges of two elements. Moves = elements written while merging (merge sort only).
+
+SEARCH COMPARISON on 65 records (comparisons = IDs looked at)
+
+Method                     Avg found  Worst found  Avg not found  Worst not found
+Linear (linked list)           33.00           65          65.00               65
+Linear (array)                 33.00           65          65.00               65
+Binary (iterative)              5.15            7           6.05                7
+Binary (recursive)              5.15            7           6.05                7
+
+Theory: linear worst case = n = 65, binary worst case = floor(log2 n) + 1 = 7
+Binary search needs the array sorted by ID first.
+
+HASHING COMPARISON (keys are random 5-digit IDs; the same keys go to every technique)
+
+table size 101, about 50% full: 50 keys
+Technique           Load  Collisions  Insert avg  Found avg  Not-found avg   Failed Longest chain
+Chaining            0.50          10        1.02       1.22           1.07        0             3
+Linear probing      0.50          11        1.44       1.44           2.59        0             -
+Double hashing      0.50          11        1.22       1.22           2.03        0             -
+
+table size 101, about 90% full: 91 keys
+Technique           Load  Collisions  Insert avg  Found avg  Not-found avg   Failed Longest chain
+Chaining            0.90          31        1.11       1.45           1.23        0             4
+Linear probing      0.90          42        4.54       4.54          23.76        0             -
+Double hashing      0.90          35        2.19       2.19           9.07        0             -
+
+table size 211, about 50% full: 105 keys
+Technique           Load  Collisions  Insert avg  Found avg  Not-found avg   Failed Longest chain
+Chaining            0.50          25        1.07       1.30           1.11        0             4
+Linear probing      0.50          32        1.66       1.66           3.12        0             -
+Double hashing      0.50          28        1.38       1.38           2.03        0             -
+
+table size 211, about 90% full: 190 keys
+Technique           Load  Collisions  Insert avg  Found avg  Not-found avg   Failed Longest chain
+Chaining            0.90          63        1.12       1.45           1.33        0             5
+Linear probing      0.90          92        5.47       5.47          28.91        0             -
+Double hashing      0.90          88        2.55       2.55          10.23        0             -
+
+table size 101, OVERFLOW (more keys than slots): 110 keys
+Technique           Load  Collisions  Insert avg  Found avg  Not-found avg   Failed Longest chain
+Chaining            1.09          40        1.14       1.50           1.46        0             4
+Linear probing      1.00          58        7.38       7.38         101.00        9             -
+Double hashing      1.00          51        5.46       5.46         101.00        9             -
+
+Probes = slots (or chain nodes) looked at; an empty slot/bucket counts as 1. Insert/Found/Not-found
+are averages per operation. Failed = insertions refused because no free slot was left.
+
+ROUTE COMPARISON: Central Library to Girls Hostel
+BFS (fewest walkways):  Central Library -> Faculty Block -> Admin Block -> Business School -> Auditorium -> Cricket Ground -> Girls Hostel  (6 walkways, 1110 m)
+Dijkstra (shortest):    Central Library -> Cafeteria -> Student Center -> Bookshop -> Mosque -> Medical Center -> Boys Hostel -> Girls Hostel  (7 walkways, 865 m)
+The fewest-walkways route is 245 m longer than the shortest route; the shortest route uses 1 more walkway(s).
+
+SPANNING TREE COMPARISON (24 buildings, 40 walkways)
+
+Prim (grown from CS Department):
+  CS Department      - EE Department        90 m
+  EE Department      - Faculty Block       135 m
+  Faculty Block      - Admin Block         150 m
+  Admin Block        - Business School      60 m
+  Admin Block        - Bookshop             75 m
+  Bookshop           - Mosque               85 m
+  Student Center     - Bookshop             95 m
+  Mosque             - Sports Complex      110 m
+  Cafeteria          - Student Center      115 m
+  Central Library    - Cafeteria           145 m
+  Auditorium         - Sports Complex      155 m
+  Auditorium         - Convocation Hall     70 m
+  Innovation Hub     - Convocation Hall     65 m
+  Student Center     - Parking Lot         160 m
+  Main Gate          - Parking Lot          80 m
+  Parking Lot        - Bank                130 m
+  Bank               - Medical Center      140 m
+  Medical Center     - Boys Hostel         120 m
+  Boys Hostel        - Girls Hostel        125 m
+  Sports Complex     - Cricket Ground      165 m
+  ME Department      - Admin Block         170 m
+  ME Department      - Civil Engineering   100 m
+  Civil Engineering  - Research Lab        105 m
+  Walkways chosen: 23, total length: 2645 m
+
+Kruskal (shortest walkways first, union-find):
+  Admin Block        - Business School      60 m
+  Innovation Hub     - Convocation Hall     65 m
+  Auditorium         - Convocation Hall     70 m
+  Admin Block        - Bookshop             75 m
+  Main Gate          - Parking Lot          80 m
+  Bookshop           - Mosque               85 m
+  CS Department      - EE Department        90 m
+  Student Center     - Bookshop             95 m
+  ME Department      - Civil Engineering   100 m
+  Civil Engineering  - Research Lab        105 m
+  Mosque             - Sports Complex      110 m
+  Cafeteria          - Student Center      115 m
+  Medical Center     - Boys Hostel         120 m
+  Boys Hostel        - Girls Hostel        125 m
+  Parking Lot        - Bank                130 m
+  EE Department      - Faculty Block       135 m
+  Bank               - Medical Center      140 m
+  Central Library    - Cafeteria           145 m
+  Faculty Block      - Admin Block         150 m
+  Auditorium         - Sports Complex      155 m
+  Student Center     - Parking Lot         160 m
+  Sports Complex     - Cricket Ground      165 m
+  ME Department      - Admin Block         170 m
+  Walkways chosen: 23, total length: 2645 m
+
+Total length of ALL walkways:   6300 m
+Cheapest connecting set (Prim): 2645 m  = 42.0% of all walkways
+Same total from both methods:   yes
+
+MAP REPRESENTATION COMPARISON (24 buildings, 40 walkways)
+
+                                      Adjacency list  Adjacency matrix
+Entries stored                                    80               576
+Full BFS: entries examined                        80               576
+Dijkstra: entries examined                        80               576
+Dijkstra: closest-vertex scans                   576               576
+
+BFS reaches the same buildings from both: yes
+Dijkstra distances are identical in both:  yes
+The matrix wins only for 'is there a walkway between A and B?' (1 look instead of up to degree).
+
+HUFFMAN COMPRESSION REPORT
+
+Characters in the notice:      833
+Distinct characters:           50
+Longest code:                  10 bits
+Original size (8 bits each):   6664 bits (833 bytes)
+Compressed size:               3823 bits (478 bytes when packed)
+Average code length:           4.59 bits per character
+Compression ratio:             0.57  (compressed / original)
+Space saved:                   42.6%
+Decoded text equals original:  yes (lossless)
+
+First 64 bits of the compressed data: 0111101011100010110101101110000110111011001110111110101011011100...
+(The code table is needed to decode and is not counted in the compressed size.)
+
+==========================================
